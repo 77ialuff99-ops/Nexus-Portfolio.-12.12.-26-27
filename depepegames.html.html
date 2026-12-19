@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Игры — Портфолио</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #121212;
+      color: #f5f5f5;
+    }
+
+    .site-header {
+      height: 70px;
+      background-color: #18181b;
+      color: #f4f4f5;
+      border-bottom: 1px solid #27272a;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #f4f4f5;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      color: #d4d4d8;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: #ffffff;
+    }
+
+    .games-section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 32px;
+    }
+
+    .games-title {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #f4f4f5;
+      margin-bottom: 20px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .game-card {
+      background-color: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-preview {
+      height: 160px;
+      background-color: #1f1f23;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a1a1aa;
+      font-size: 0.875rem;
+      border-bottom: 1px solid #27272a;
+    }
+
+    .game-preview--knight {
+      background-image: url("Снимок экрана 2026-12-12 164903.png");
+      background-size: cover;
+      background-position: center;
+      color: transparent;
+    }
+
+    .game-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .game-name {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+
+    .game-actions {
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 1px solid #3f3f46;
+      background-color: #27272a;
+      color: #f4f4f5;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      background-color: #3f3f46;
+      border-color: #52525b;
+      color: #ffffff;
+    }
+
+    .btn--disabled {
+      background-color: #18181b;
+      border-color: #27272a;
+      color: #71717a;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#" class="brand">&lt;имя&gt;</a>
+    <nav aria-label="Основная навигация">
+      <ul class="nav-list">
+        <li><a href="index.html#about" class="nav-link">Обо мне</a></li>
+        <li><a href="game.html" class="nav-link">Игры</a></li>
+        <li><a href="index.html#contacts" class="nav-link">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="games" class="games-section">
+      <h2 class="games-title">Игры</h2>
+      <div class="games-grid">
+        <!-- Игра 1 -->
+        <article class="game-card">
+          <div class="game-preview game-preview--knight" aria-label="Превью игры Ход коня"></div>
+          <div class="game-body">
+            <h3 class="game-name">Ход коня</h3>
+            <div class="game-actions">
+              <a href="knight.html" class="btn">Играть</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Игра 2 -->
+        <article class="game-card">
+          <div class="game-preview">Превью игры</div>
+          <div class="game-body">
+            <h3 class="game-name">Игра 2</h3>
+            <div class="game-actions">
+              <span class="btn btn--disabled" aria-disabled="true">Скоро появится</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Игра 3 -->
+        <article class="game-card">
+          <div class="game-preview">Превью игры</div>
+          <div class="game-body">
+            <h3 class="game-name">Игра 3</h3>
+            <div class="game-actions">
+              <span class="btn btn--disabled" aria-disabled="true">Скоро появится</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
