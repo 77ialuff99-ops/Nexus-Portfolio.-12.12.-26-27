@@ -1,0 +1,94 @@
+/* ============================================================
+   PVHarkez — каркас сцены и адаптив
+   ============================================================ */
+#wrap{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px;
+}
+
+#stage{
+  position:relative;
+  width:min(1280px, 100vw - 12px);
+  aspect-ratio:1280 / 720;
+  max-height:calc(100vh - 12px);
+  background:
+    radial-gradient(circle at 15% 8%, rgba(57,255,20,.08), transparent 40%),
+    radial-gradient(circle at 85% 92%, rgba(138,43,226,.10), transparent 45%),
+    linear-gradient(180deg,#07110a 0%,#050706 100%);
+  border:2px solid rgba(57,255,20,.28);
+  border-radius:10px;
+  box-shadow:
+    0 0 60px rgba(57,255,20,.12),
+    inset 0 0 140px rgba(0,0,0,.85);
+  overflow:hidden;
+  container-type:size;
+  font-size:clamp(9px, 1.05cqw, 15px);
+}
+
+#cv{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  z-index:1;
+}
+
+#stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(57,255,20,.03) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(57,255,20,.03) 0 1px, transparent 1px 28px);
+  pointer-events:none;
+  z-index:2;
+}
+
+#stage::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+  pointer-events:none;
+  z-index:3;
+}
+
+.topbar{
+  position:absolute;
+  top:1.2%;
+  left:1%;
+  right:1%;
+  display:flex;
+  gap:.6em;
+  align-items:center;
+  z-index:20;
+  pointer-events:none;
+  flex-wrap:wrap;
+}
+
+@media (max-width:720px){
+  #stage{
+    font-size:clamp(8px, 1.4cqw, 12px);
+  }
+  .chip{
+    padding:.35em .6em;
+    font-size:.9em;
+  }
+  .card{
+    width:clamp(42px, 8.5cqw, 66px);
+  }
+  #shovel{
+    width:clamp(42px, 8.5cqw, 66px);
+  }
+  #tip{
+    display:none;
+  }
+  .lvl-card{
+    width:clamp(100px, 18cqw, 150px);
+  }
+}
